@@ -186,8 +186,8 @@ export function QuestionInput({
           style={{
             borderColor: 'rgb(var(--primary) / 0.3)',
             color: 'rgb(var(--primary))',
-            '--tw-ring-color': 'rgb(var(--ring))',
-            '--tw-ring-offset-color': 'rgb(var(--bg))'
+            ['--tw-ring-color' as any]: 'rgb(var(--ring))',
+            ['--tw-ring-offset-color' as any]: 'rgb(var(--bg))'
           }}
         >
           {isSubmitting ? (

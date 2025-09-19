@@ -218,7 +218,7 @@ function parseRowBasedOnQuery(values: string[], query: string): any {
 // PostgreSQL database operations using direct psql commands
 export async function getStackBySlug(slug: string) {
   const query = `SELECT * FROM stacks WHERE slug = $1`;
-  const { data, error } = await queryDb(query, [slug]);
+  const { data, error } = await queryDb(query, [slug]) as { data: any[] | null, error: any };
   
   if (error || !data || data.length === 0) {
     return { data: null, error };
@@ -234,7 +234,7 @@ export async function createSession(stackId: string, title: string, userId: stri
     RETURNING *
   `;
   
-  const { data, error } = await queryDb(query, [stackId, userId, title, 'in_progress', 0]);
+  const { data, error } = await queryDb(query, [stackId, userId, title, 'in_progress', 0]) as { data: any[] | null, error: any };
   
   if (error || !data || data.length === 0) {
     return { data: null, error };
@@ -255,7 +255,7 @@ export async function getSessionWithStack(sessionId: string) {
     WHERE ss.id = $1
   `;
   
-  const { data, error } = await queryDb(query, [sessionId]);
+  const { data, error } = await queryDb(query, [sessionId]) as { data: any[] | null, error: any };
   
   if (error || !data || data.length === 0) {
     return { data: null, error };
@@ -290,7 +290,7 @@ export async function getAllSessions() {
     ORDER BY ss.created_at DESC
   `;
   
-  const { data, error } = await queryDb(query, []);
+  const { data, error } = await queryDb(query, []) as { data: any[] | null, error: any };
   
   if (error) {
     return { data: null, error };
@@ -327,7 +327,7 @@ export async function getAnswersForSession(sessionId: string) {
     ORDER BY question_index
   `;
   
-  const { data, error } = await queryDb(query, [sessionId]);
+  const { data, error } = await queryDb(query, [sessionId]) as { data: any[] | null, error: any };
   return { data: data || [], error };
 }
 
@@ -344,7 +344,7 @@ export async function upsertAnswer(sessionId: string, questionIndex: number, que
     RETURNING *
   `;
   
-  const { data: updateData, error: updateError } = await queryDb(updateQuery, [sessionId, questionIndex, answerText]);
+  const { data: updateData, error: updateError } = await queryDb(updateQuery, [sessionId, questionIndex, answerText]) as { data: any[] | null, error: any };
   
   if (!updateError && updateData && updateData.length > 0) {
     return { data: updateData[0], error: null };
@@ -357,7 +357,7 @@ export async function upsertAnswer(sessionId: string, questionIndex: number, que
     RETURNING *
   `;
   
-  const { data, error } = await queryDb(insertQuery, [sessionId, questionIndex, questionKey, questionText, answerText]);
+  const { data, error } = await queryDb(insertQuery, [sessionId, questionIndex, questionKey, questionText, answerText]) as { data: any[] | null, error: any };
   
   if (error || !data || data.length === 0) {
     return { data: null, error };
@@ -378,7 +378,7 @@ export async function updateSessionProgress(sessionId: string, currentIndex: num
     RETURNING *
   `;
   
-  const { data, error } = await queryDb(query, [sessionId, currentIndex, status]);
+  const { data, error } = await queryDb(query, [sessionId, currentIndex, status]) as { data: any[] | null, error: any };
   
   if (error || !data || data.length === 0) {
     return { data: null, error };
