@@ -32,7 +32,7 @@ function GridPattern() {
 
 export default function Login() {
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
 
   return (
     <>

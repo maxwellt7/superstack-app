@@ -59,7 +59,8 @@ export function SidebarHistory({
   setShowAllHistory,
 }: SidebarHistoryProps) {
   const { setOpenMobile } = useSidebar();
-  const { id } = useParams();
+  const params = useParams();
+  const id = params?.id as string | undefined;
   const { data: history, isLoading } = useSWR<Chat[]>(
     user ? ["chats", user.id] : null,
     fetcher,

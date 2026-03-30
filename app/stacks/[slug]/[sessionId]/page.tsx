@@ -23,18 +23,19 @@ interface StackSession {
 
 export default function StackSessionPage() {
   const params = useParams();
+  const sessionId = params?.sessionId as string | undefined;
   const [session, setSession] = useState<StackSession | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     fetchSession();
-  }, [params.sessionId]);
+  }, [sessionId]);
 
   const fetchSession = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`/stacks/api/session?sessionId=${params.sessionId}`);
+      const response = await fetch(`/stacks/api/session?sessionId=${sessionId}`);
       
       if (!response.ok) {
         throw new Error("Failed to fetch session");
