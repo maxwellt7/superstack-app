@@ -25,7 +25,7 @@ interface StackSession {
 
 export function StackSidebar() {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const [stacks, setStacks] = useState<Stack[]>([]);
   const [sessions, setSessions] = useState<StackSession[]>([]);
   const [loading, setLoading] = useState(true);

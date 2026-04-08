@@ -1,5 +1,3 @@
-const { withContentlayer } = require("next-contentlayer2");
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -19,6 +17,13 @@ const nextConfig = {
       },
     ];
   },
+  // Manual contentlayer2 webpack alias (replaces withContentlayer wrapper
+  // which is incompatible with Next.js 15+ due to Html import in _document)
+  webpack: (config) => {
+    config.resolve.alias["contentlayer/generated"] =
+      require("path").resolve(process.cwd(), ".contentlayer/generated");
+    return config;
+  },
 };
 
-module.exports = withContentlayer(nextConfig);
+module.exports = nextConfig;

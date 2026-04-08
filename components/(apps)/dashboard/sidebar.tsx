@@ -63,7 +63,7 @@ export function UnifiedSidebar({
   const [open, setOpen] = useState(!isMobile());
   const [isChatExpanded, setIsChatExpanded] = useState(true);
   const [showAllHistory, setShowAllHistory] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
 
   const isActive = useCallback((href: string) => pathname === href, [pathname]);
 

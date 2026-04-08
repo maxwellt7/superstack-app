@@ -13,6 +13,7 @@ interface Stack {
 
 export default function NewStackPage() {
   const params = useParams();
+  const slug = params?.slug as string | undefined;
   const router = useRouter();
   const [title, setTitle] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -21,14 +22,14 @@ export default function NewStackPage() {
 
   useEffect(() => {
     fetchStackInfo();
-  }, [params.slug]);
+  }, [slug]);
 
   const fetchStackInfo = async () => {
     try {
       const response = await fetch("/stacks/api/stacks");
       if (response.ok) {
         const stacks = await response.json();
-        const currentStack = stacks.find((s: Stack) => s.slug === params.slug);
+        const currentStack = stacks.find((s: Stack) => s.slug === slug);
         setStack(currentStack || null);
       }
     } catch (error) {
@@ -40,9 +41,9 @@ export default function NewStackPage() {
 
   const handleStart = async () => {
     if (!title.trim()) return;
-    
+
     setIsLoading(true);
-    
+
     try {
       const response = await fetch("/stacks/api/session", {
         method: "POST",
@@ -50,7 +51,7 @@ export default function NewStackPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          stackSlug: params.slug,
+          stackSlug: slug,
           title: title.trim(),
         }),
       });
@@ -60,7 +61,7 @@ export default function NewStackPage() {
       }
 
       const session = await response.json();
-      router.push(`/stacks/${params.slug}/${session.id}`);
+      router.push(`/stacks/${slug}/${session.id}`);
     } catch (error) {
       console.error("Error creating session:", error);
       alert("Failed to start stack session. Please try again.");
